@@ -75,7 +75,7 @@ function App() {
               <div className="scroll-reveal">
                 <Agriinfo />
               </div>
-              <div className="scroll-reveal">
+              <div className="scroll-reveal" id="dashboard-section">
                 <Dashboard />
               </div>
               <div className="scroll-reveal">

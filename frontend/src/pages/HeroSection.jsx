@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const HeroSection = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [scrollPosition, setScrollPosition] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoaded(true), 100);
@@ -14,6 +16,11 @@ const HeroSection = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  const scrollToDashboard = () => {
+    const el = document.getElementById('dashboard-section');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const highlights = [
     { label: 'Live weather', value: '24' + '\u00B0' + 'C', detail: 'Light breeze' },
@@ -63,10 +70,10 @@ const HeroSection = () => {
           </p>
 
           <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-400 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
-            <button className="group relative overflow-hidden rounded-lg border-none bg-primary-container px-6 py-3 font-bold text-primary transition-all duration-300 hover:scale-105 hover:shadow-lg md:px-8">
+            <button onClick={() => navigate('/disease-detection')} className="group relative overflow-hidden rounded-lg border-none bg-primary-container px-6 py-3 font-bold text-primary transition-all duration-300 hover:scale-105 hover:shadow-lg md:px-8">
               <span className="relative z-10">Start Crop Scan</span>
             </button>
-            <button className="rounded-lg border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:bg-white hover:text-primary md:px-8">
+            <button onClick={scrollToDashboard} className="rounded-lg border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:bg-white hover:text-primary md:px-8">
               Explore Dashboard
             </button>
           </div>

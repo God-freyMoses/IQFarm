@@ -32,10 +32,10 @@ const Header = () => {
 
   const menuItems = [
     { name: 'Home', icon: '🏠', path: '/' },
-    { name: 'Insights', icon: '🧠', path: '#ourproducts' },
-    { name: 'Forecasts', icon: '🌤️', path: '#projects' },
-    { name: 'Tools', icon: '🔧', path: '#services' },
-    { name: 'News', icon: '📰', path: '#news' },
+    { name: 'Insights', icon: '🧠', path: '/disease-detection' },
+    { name: 'Forecasts', icon: '🌤️', path: '/weather-predection' },
+    { name: 'Tools', icon: '🔧', path: '/SoilPredictor' },
+    { name: 'News', icon: '📰', path: '/#news-section' },
   ];
 
   return (
@@ -64,12 +64,12 @@ const Header = () => {
           <ul className="flex items-center space-x-8">
             {menuItems.map((item, index) => (
               <li key={index} className="relative" onMouseEnter={() => setActiveItem(item.name)} onMouseLeave={() => setActiveItem(null)}>
-                <a href={item.path} className={`group block py-2 text-sm transition-all duration-300 ${scrolled ? 'text-on-primary hover:text-primary-container' : 'text-on-surface hover:text-primary'}`}>
+                <Link to={item.path} className={`group block py-2 text-sm transition-all duration-300 ${scrolled ? 'text-on-primary hover:text-primary-container' : 'text-on-surface hover:text-primary'}`}>
                   <span className={`relative inline-flex items-center ${activeItem === item.name ? 'font-semibold' : ''}`}>
                     {item.name}
                     <span className={`ml-2 h-1.5 w-1.5 rounded-full transition-all duration-300 ${activeItem === item.name ? 'scale-100 opacity-100 bg-primary-container' : 'scale-0 opacity-0 bg-transparent group-hover:scale-100 group-hover:opacity-100'}`}></span>
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -101,12 +101,12 @@ const Header = () => {
       <div className={`overflow-hidden transition-all duration-500 ease-in-out md:hidden ${menuOpen ? 'max-h-screen opacity-100 pt-6' : 'max-h-0 opacity-0'}`}>
         <ul className="flex flex-col px-6 pb-4">
           {menuItems.map((item, index) => (
-            <li key={index} className={`rounded-lg px-4 transition-all duration-300 ${menuOpen ? 'translate-x-0 opacity-100' : '-translate-x-6 opacity-0'}`} style={{ transitionDelay: menuOpen ? `${index * 50}ms` : '0ms' }}>
-              <a href={item.path} className="flex items-center py-3 text-sm text-on-surface">
-                <span className="mr-3 text-primary">{item.icon}</span>
-                <span>{item.name}</span>
-              </a>
-            </li>
+              <li key={index} className={`rounded-lg px-4 transition-all duration-300 ${menuOpen ? 'translate-x-0 opacity-100' : '-translate-x-6 opacity-0'}`} style={{ transitionDelay: menuOpen ? `${index * 50}ms` : '0ms' }}>
+                <Link to={item.path} className="flex items-center py-3 text-sm text-on-surface">
+                  <span className="mr-3 text-primary">{item.icon}</span>
+                  <span>{item.name}</span>
+                </Link>
+              </li>
           ))}
           <li className="mt-2 px-4 pb-2">
             <Link to="/LoginPage">
