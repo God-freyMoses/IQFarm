@@ -66,8 +66,8 @@ def build_weather_payload():
         response = requests.get(
             "https://api.open-meteo.com/v1/forecast",
             params={
-                "latitude": 28.6139,
-                "longitude": 77.2090,
+                "latitude": -26.2041,
+                "longitude": 28.0473,
                 "current": "temperature_2m,relative_humidity_2m,wind_speed_10m",
                 "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weathercode",
                 "timezone": "auto",
@@ -80,7 +80,7 @@ def build_weather_payload():
         current = data.get("current", {})
         daily = data.get("daily", {})
         return {
-            "location": "New Delhi",
+            "location": "Johannesburg",
             "current": {
                 "temperature": current.get("temperature_2m"),
                 "humidity": current.get("relative_humidity_2m"),
@@ -106,7 +106,7 @@ def build_weather_payload():
     except Exception as exc:
         logger.warning("Weather fetch failed, using fallback data: %s", exc)
         return {
-            "location": "New Delhi",
+            "location": "Johannesburg",
             "current": {"temperature": 28, "humidity": 62, "wind_speed": 10},
             "forecast": [
                 {"date": "2026-07-03", "max_temp": 31, "min_temp": 24, "precipitation": 15, "weather_code": 1},
@@ -366,7 +366,7 @@ def get_predictions_for_graph():
         results = [
             {
                 "crop": "banana",
-                "unit": "Rs./Dozen",
+                "unit": "R/Dozen",
                 "category": "fruit",
                 "predictions": [
                     {"date": "2026-07-10", "price": 15.5},
@@ -378,7 +378,7 @@ def get_predictions_for_graph():
             },
             {
                 "crop": "tomato",
-                "unit": "Rs./Kg",
+                "unit": "R/Kg",
                 "category": "vegetable",
                 "predictions": [
                     {"date": "2026-07-10", "price": 12.8},
@@ -390,7 +390,7 @@ def get_predictions_for_graph():
             },
             {
                 "crop": "wheat",
-                "unit": "Rs./Kg",
+                "unit": "R/Kg",
                 "category": "grain",
                 "predictions": [
                     {"date": "2026-07-10", "price": 44.5},

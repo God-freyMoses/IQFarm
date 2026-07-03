@@ -56,11 +56,11 @@ const WeatherForecast = () => {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-          <div className="rounded-2xl border border-gray-200 bg-gradient-to-br bg-primary to-primary p-6 text-white">
+          <div className="rounded-2xl border border-gray-200 bg-primary p-6 text-white">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm text-green-100">Current conditions</p>
-                <p className="text-5xl font-black">{current.temperature ?? '--'}°C</p>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.8)' }}>Current conditions</p>
+                <p className="text-5xl font-black">{(current.temperature ?? '--') + '\u00B0' + 'C'}</p>
               </div>
               <div className="rounded-full bg-white/10 p-4"><Sun size={36} /></div>
             </div>
@@ -85,7 +85,7 @@ const WeatherForecast = () => {
                         <p className="text-sm text-gray-500">{weather.label}</p>
                       </div>
                     </div>
-                    <p className="text-sm font-semibold text-primary">{day.max_temp}° / {day.min_temp}°</p>
+                    <p className="text-sm font-semibold text-primary">{day.max_temp + '\u00B0'} / {day.min_temp + '\u00B0'}</p>
                   </div>
                 );
               })}

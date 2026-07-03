@@ -68,9 +68,9 @@ def predict_future_prices(crop, weeks_ahead=5):
         print(f"\n📊 Predicted Prices for {crop.capitalize()} for Next {weeks_ahead} Weeks:")
         for i in range(weeks_ahead):
             if crop == "banana":
-                print(f"{future_dates[i].strftime('%Y-%m-%d')}: {predicted_prices_per_dozen[i]:.2f} Rs./Dozen")
+                print(f"{future_dates[i].strftime('%Y-%m-%d')}: {predicted_prices_per_dozen[i]:.2f} R/Dozen")
             else:
-                print(f"{future_dates[i].strftime('%Y-%m-%d')}: {predicted_prices_per_kg[i]:.2f} Rs./Kg")
+                print(f"{future_dates[i].strftime('%Y-%m-%d')}: {predicted_prices_per_kg[i]:.2f} R/Kg")
 
     except Exception as e:
         print(f"❌ Error predicting prices for {crop}: {e}")

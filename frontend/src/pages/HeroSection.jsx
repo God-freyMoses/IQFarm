@@ -16,7 +16,7 @@ const HeroSection = () => {
   }, []);
 
   const highlights = [
-    { label: 'Live weather', value: '24°C', detail: 'Light breeze' },
+    { label: 'Live weather', value: '24' + '\u00B0' + 'C', detail: 'Light breeze' },
     { label: 'Disease alerts', value: '3', detail: 'Needs review' },
     { label: 'Field health', value: '98%', detail: 'Optimal' },
   ];

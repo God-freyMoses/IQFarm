@@ -96,7 +96,7 @@ const AgriDashboard = () => {
 
           <div className={`mt-6 inline-flex items-center rounded-full border border-outline-variant bg-white/80 px-4 py-2 text-on-surface shadow-soft transition-all duration-700 ${isLoaded ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`} style={{ transitionDelay: '400ms' }}>
             <span className="mr-2 text-tertiary">☀️</span>
-            <span>{weatherData.temp}°C</span>
+            <span>{weatherData.temp + '\u00B0' + 'C'}</span>
             <span className="mx-2">|</span>
             <span>Humidity: {weatherData.humidity}%</span>
           </div>

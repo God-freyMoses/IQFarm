@@ -6,7 +6,7 @@ import { ENDPOINTS } from '../config/api';
 const predictionData = [
   {
     crop: "banana",
-    unit: "Rs./Dozen",
+    unit: "R/Dozen",
     image: "/banana_prediction_20250309_181240.png",
     predictions: [
       { date: "2025-03-16", price: 15.01 },
@@ -20,7 +20,7 @@ const predictionData = [
   },
   {
     crop: "onion",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/onion_prediction_20250309_182306.png",
     predictions: [
       { date: "2025-03-16", price: 21.74 },
@@ -34,7 +34,7 @@ const predictionData = [
   },
   {
     crop: "tomato",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/tomato_prediction_20250309_182307.png",
     predictions: [
       { date: "2025-03-16", price: 12.91 },
@@ -48,7 +48,7 @@ const predictionData = [
   },
   {
     crop: "wheat",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/wheat_prediction_20250309_182307.png",
     predictions: [
       { date: "2025-03-16", price: 44.13 },
@@ -62,7 +62,7 @@ const predictionData = [
   },
   {
     crop: "carrot",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/carrot_prediction_20250309_182308.png",
     predictions: [
       { date: "2025-03-16", price: 14.96 },
@@ -76,7 +76,7 @@ const predictionData = [
   },
   {
     crop: "potato",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/potato_prediction_20250309_182310.png",
     predictions: [
       { date: "2025-03-16", price: 19.25 },
@@ -90,7 +90,7 @@ const predictionData = [
   },
   {
     crop: "rice",
-    unit: "Rs./Kg",
+    unit: "R/Kg",
     image: "/rice_prediction_20250309_182312.png",
     predictions: [
       { date: "2025-03-16", price: 55.10 },
@@ -412,7 +412,7 @@ const MarketPrediction = () => {
                               >
                                 <p className="text-on-surface-variant text-sm">{formatDate(pred.date)}</p>
                                 <div className="flex items-center mt-1">
-                                  <span className="text-lg font-bold">₹{pred.price.toFixed(2)}</span>
+                                  <span className="text-lg font-bold">R{pred.price.toFixed(2)}</span>
                                   {idx > 0 && (
                                     <span className={`ml-2 text-xs ${
                                       isPriceUp ? 'text-green-400' : 
@@ -461,12 +461,12 @@ const MarketPrediction = () => {
                               
                               <div className="flex justify-between items-center">
                                 <span className="text-on-surface-variant text-sm">Current Price</span>
-                                <span className="text-sm font-medium">₹{item.predictions[0].price.toFixed(2)} {item.unit}</span>
+                                <span className="text-sm font-medium">R{item.predictions[0].price.toFixed(2)} {item.unit}</span>
                               </div>
                               
                               <div className="flex justify-between items-center">
                                 <span className="text-on-surface-variant text-sm">Projected Price</span>
-                                <span className="text-sm font-medium">₹{item.predictions[item.predictions.length-1].price.toFixed(2)} {item.unit}</span>
+                                <span className="text-sm font-medium">R{item.predictions[item.predictions.length-1].price.toFixed(2)} {item.unit}</span>
                               </div>
                               
                               <div className="flex justify-between items-center">
@@ -477,7 +477,7 @@ const MarketPrediction = () => {
                                   'text-yellow-400'
                                 }`}>
                                   {getProjectedDifference(item.predictions) > 0 ? '+' : ''}
-                                  ₹{getProjectedDifference(item.predictions)} {item.unit}
+                                  R{getProjectedDifference(item.predictions)} {item.unit}
                                 </span>
                               </div>
                             </div>

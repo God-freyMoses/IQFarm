@@ -69,10 +69,10 @@ def get_price_predictions():
             predicted_prices = model.predict(input_data)
 
             if crop == "banana":
-                unit = "Rs./Dozen"
+                unit = "R/Dozen"
                 prices = (predicted_prices / 100) * 1.5
             else:
-                unit = "Rs./Kg"
+                unit = "R/Kg"
                 prices = predicted_prices / 100
 
             prediction_list = [
