@@ -25,8 +25,8 @@ FEATURE_NAMES = [
 
 def get_price_predictions():
     all_results = []
-    today = datetime.strptime("2025-03-09", "%Y-%m-%d")
-    end_date = datetime.strptime("2025-04-12", "%Y-%m-%d")
+    today = datetime.now()
+    end_date = today + timedelta(weeks=4)
     weeks_ahead = (end_date - today).days // 7
 
     for crop in models:
@@ -76,7 +76,7 @@ def get_price_predictions():
                 prices = predicted_prices / 100
 
             prediction_list = [
-                {"date": future_dates[i].strftime("%Y-%m-%d"), "price": round(prices[i], 2)}
+                {"date": future_dates[i].strftime("%Y-%m-%d"), "price": round(float(prices[i]), 2)}
                 for i in range(weeks_ahead)
             ]
 
@@ -97,7 +97,7 @@ def get_price_predictions():
             plt.savefig(filepath)
             plt.close()
 
-            print(f"✅ Saved plot for {crop} at {filepath}")
+            print(f"Saved plot for {crop} at {filepath}")
 
             all_results.append({
                 "crop": crop,
