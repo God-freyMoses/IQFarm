@@ -1,26 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Public+Sans:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --surface: #fbf9f1;
-  --surface-container: #efeee5;
-  --primary: #154212;
-  --primary-container: #2d5a27;
+  --surface: #f8f9ff;
+  --surface-dim: #cbdbf5;
+  --surface-bright: #f8f9ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff4ff;
+  --surface-container: #e5eeff;
+  --surface-container-high: #dce9ff;
+  --surface-container-highest: #d3e4fe;
+  --on-surface: #0b1c30;
+  --on-surface-variant: #3e4a3f;
+  --inverse-surface: #213145;
+  --inverse-on-surface: #eaf1ff;
+  --outline: #6e7a6e;
+  --outline-variant: #bdcabc;
+  --surface-tint: #006d36;
+  --primary: #006d36;
   --on-primary: #ffffff;
-  --on-primary-container: #9dd090;
-  --secondary: #7a5649;
-  --tertiary: #642600;
-  --on-surface: #1b1c17;
-  --outline: #72796e;
-  --outline-variant: #c2c9bb;
-  --font-display: 'Public Sans', 'Segoe UI', sans-serif;
-  --font-body: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --primary-container: #50c878;
+  --on-primary-container: #005027;
+  --inverse-primary: #66dd8b;
+  --secondary: #58605a;
+  --on-secondary: #ffffff;
+  --secondary-container: #dce5dd;
+  --on-secondary-container: #5e6660;
+  --tertiary: #456464;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #97b8b8;
+  --on-tertiary-container: #2a4949;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+  --primary-fixed: #83fba5;
+  --primary-fixed-dim: #66dd8b;
+  --on-primary-fixed: #00210c;
+  --on-primary-fixed-variant: #005227;
+  --secondary-fixed: #dce5dd;
+  --secondary-fixed-dim: #c0c9c1;
+  --on-secondary-fixed: #151d19;
+  --on-secondary-fixed-variant: #404943;
+  --tertiary-fixed: #c7e9e8;
+  --tertiary-fixed-dim: #accdcc;
+  --on-tertiary-fixed: #002020;
+  --on-tertiary-fixed-variant: #2d4c4c;
+  --background: #f8f9ff;
+  --on-background: #0b1c30;
+  --surface-variant: #d3e4fe;
+  --font-display: 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Hanken Grotesk', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
   --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
 }
 
 * {
@@ -59,7 +96,7 @@ a {
 }
 
 ::selection {
-  background: var(--primary-container);
+  background: var(--primary);
   color: var(--on-primary);
 }
 
@@ -67,7 +104,7 @@ a {
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--outline-variant);
   border-radius: var(--radius-lg);
-  box-shadow: 0 10px 30px rgba(27, 28, 23, 0.06);
+  box-shadow: 0 8px 30px rgba(80, 200, 120, 0.08);
 }
 
 .primary-action {

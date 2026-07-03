@@ -1,7 +1,7 @@
 .App {
   position: relative;
   min-height: 100vh;
-  background: linear-gradient(180deg, #fbf9f1 0%, #f5f4eb 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-container) 100%);
 }
 
 .header-container {
@@ -41,9 +41,9 @@
 
 .section-card {
   background: rgba(255, 255, 255, 0.86);
-  border: 1px solid #c2c9bb;
-  border-radius: 0.75rem;
-  box-shadow: 0 10px 30px rgba(27, 28, 23, 0.05);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 30px rgba(80, 200, 120, 0.08);
 }
 
 @keyframes softPulse {

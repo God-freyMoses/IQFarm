@@ -212,7 +212,7 @@ const PlantDiseaseDetection = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-smart-green to-green-900 p-6 overflow-hidden">
+    <div className="w-full min-h-screen bg-gradient-to-b from-primary to-green-900 p-6 overflow-hidden">
       <div className="fixed inset-0 z-0 opacity-10">
         {[...Array(20)].map((_, i) => (
           <div 
@@ -237,21 +237,21 @@ const PlantDiseaseDetection = () => {
           >
             <button 
               onClick={() => navigate('/')}
-              className="absolute left-4 top-4 text-white hover:text-smart-yellow transition-colors"
+              className="absolute left-4 top-4 text-white hover:text-primary-container transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
               </svg>
             </button>
             
-            <p className="text-gray-200 uppercase tracking-wider text-sm mb-2 relative inline-block">
+            <p className="text-surface-bright uppercase tracking-wider text-sm mb-2 relative inline-block">
               SMART AGRICULTURAL TOOLS
-              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-smart-yellow transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></span>
+              <span className="absolute bottom-0 left-0 w-full h-0.5 bg-primary-container transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></span>
             </p>
             <br></br>
             <h1 className="text-white text-4xl md:text-5xl font-bold relative inline-block">
               Plant Disease Detection
-              <div className="absolute -bottom-2 left-0 w-full h-1 bg-smart-yellow transform scale-x-0 origin-left transition-transform duration-700" 
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-primary-container transform scale-x-0 origin-left transition-transform duration-700" 
                 style={{ transform: isLoaded ? 'scaleX(1)' : 'scaleX(0)' }}
               ></div>
             </h1>
@@ -261,7 +261,7 @@ const PlantDiseaseDetection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Left section: Upload and camera controls */}
           <div 
-            className={`bg-gray-800 bg-opacity-25 backdrop-blur-sm rounded-lg p-6 flex flex-col items-center transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
+            className={`bg-surface-dim bg-opacity-25 backdrop-blur-sm rounded-lg p-6 flex flex-col items-center transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
             style={{ transitionDelay: '200ms' }}
           >
             <div className="relative w-full aspect-square mb-6 bg-black bg-opacity-30 rounded-lg overflow-hidden flex items-center justify-center">
@@ -280,16 +280,16 @@ const PlantDiseaseDetection = () => {
                 <img src={previewUrl} alt="Selected plant" className="w-full h-full object-cover" />
               ) : (
                 <div className="text-center p-6">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 mx-auto text-smart-yellow opacity-50 mb-4" viewBox="0 0 20 20" fill="currentColor">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-20 w-20 mx-auto text-primary-container opacity-50 mb-4" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
                   </svg>
-                  <p className="text-gray-300">Upload or capture an image to begin analysis</p>
+                  <p className="text-outline">Upload or capture an image to begin analysis</p>
                 </div>
               )}
               
               {isAnalyzing && (
                 <div className="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-smart-yellow"></div>
+                  <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-primary-container"></div>
                   <p className="absolute text-white mt-24">Analyzing...</p>
                 </div>
               )}
@@ -302,7 +302,7 @@ const PlantDiseaseDetection = () => {
                 onClick={() => fileInputRef.current.click()}
                 className="col-span-1 bg-black bg-opacity-30 hover:bg-opacity-50 text-white py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 group"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-smart-yellow group-hover:scale-110 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-primary-container group-hover:scale-110 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
                 </svg>
                 Upload
@@ -312,7 +312,7 @@ const PlantDiseaseDetection = () => {
                 <>
                   <button
                     onClick={captureImage}
-                    className="col-span-1 bg-smart-yellow text-smart-green py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-opacity-90"
+                    className="col-span-1 bg-primary-container text-primary py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 hover:bg-opacity-90"
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
@@ -336,7 +336,7 @@ const PlantDiseaseDetection = () => {
                     onClick={openCamera}
                     className="col-span-1 bg-black bg-opacity-30 hover:bg-opacity-50 text-white py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 group"
                   >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-smart-yellow group-hover:scale-110 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-primary-container group-hover:scale-110 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor">
                       <path fillRule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
                     </svg>
                     Camera
@@ -347,8 +347,8 @@ const PlantDiseaseDetection = () => {
                     disabled={!selectedImage || isAnalyzing}
                     className={`col-span-1 py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-300 ${
                       !selectedImage || isAnalyzing
-                        ? "bg-gray-500 text-gray-300 cursor-not-allowed"
-                        : "bg-smart-yellow text-smart-green hover:bg-opacity-90"
+                        ? "bg-gray-500 text-outline cursor-not-allowed"
+                        : "bg-primary-container text-primary hover:bg-opacity-90"
                     }`}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
@@ -363,7 +363,7 @@ const PlantDiseaseDetection = () => {
             
             {detectionResult && !isCameraOpen && (
               <div className="mt-6 w-full bg-black bg-opacity-30 backdrop-blur-sm rounded-lg p-4 text-white animate-fadeIn">
-                <h3 className="text-lg font-bold text-smart-yellow border-b border-gray-700 pb-2 mb-3">Analysis Results</h3>
+                <h3 className="text-lg font-bold text-primary-container border-b border-gray-700 pb-2 mb-3">Analysis Results</h3>
                 
                 {detectionResult.error ? (
                   <div className="p-3 bg-red-900 bg-opacity-30 rounded-lg text-red-300">
@@ -379,12 +379,12 @@ const PlantDiseaseDetection = () => {
                   <div>
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div className="bg-black bg-opacity-30 p-3 rounded-lg">
-                        <p className="text-gray-400 text-sm">Disease</p>
+                        <p className="text-on-surface-variant text-sm">Disease</p>
                         <p className="text-xl font-bold">{detectionResult.class}</p>
                       </div>
                       
                       <div className="bg-black bg-opacity-30 p-3 rounded-lg">
-                        <p className="text-gray-400 text-sm">Confidence</p>
+                        <p className="text-on-surface-variant text-sm">Confidence</p>
                         <p className="text-xl font-bold">{(detectionResult.confidence * 100).toFixed(1)}%</p>
                       </div>
                     </div>
@@ -396,7 +396,7 @@ const PlantDiseaseDetection = () => {
                     
                     {detectionResult.treatment && (
                       <div className="mt-4 bg-black bg-opacity-30 p-3 rounded-lg">
-                        <p className="text-gray-400 text-sm mb-1">Recommended Treatment:</p>
+                        <p className="text-on-surface-variant text-sm mb-1">Recommended Treatment:</p>
                         <p>{detectionResult.treatment}</p>
                       </div>
                     )}
@@ -408,17 +408,17 @@ const PlantDiseaseDetection = () => {
           
           <div className="flex flex-col gap-6">
             <div 
-              className={`bg-gray-800 bg-opacity-25 backdrop-blur-sm rounded-lg p-6 transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
+              className={`bg-surface-dim bg-opacity-25 backdrop-blur-sm rounded-lg p-6 transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
               style={{ transitionDelay: '300ms' }}
             >
               <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-smart-yellow" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-primary-container" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                 </svg>
                 How It Works
               </h3>
               
-              <div className="space-y-4 text-gray-200 text-sm">
+              <div className="space-y-4 text-surface-bright text-sm">
                 <p>Our AI-powered plant disease detection system uses computer vision to identify diseases in crops. The system is trained on thousands of images of healthy and diseased plants.</p>
                 
                 <div className="bg-black bg-opacity-30 p-3 rounded-lg">
@@ -435,11 +435,11 @@ const PlantDiseaseDetection = () => {
             </div>
             
             <div 
-              className={`bg-gray-800 bg-opacity-25 backdrop-blur-sm rounded-lg p-6 transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
+              className={`bg-surface-dim bg-opacity-25 backdrop-blur-sm rounded-lg p-6 transition-all duration-500 shadow-lg transform ${isLoaded ? 'translateY(0) opacity-100' : 'translateY(50px) opacity-0'}`}
               style={{ transitionDelay: '400ms' }}
             >
               <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-smart-yellow" viewBox="0 0 20 20" fill="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-primary-container" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" />
                   <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
                 </svg>
@@ -447,13 +447,13 @@ const PlantDiseaseDetection = () => {
               </h3>
               
               <div className="space-y-3">
-                <p className="text-gray-300 text-sm mb-2">Common diseases detected on your farm:</p>
+                <p className="text-outline text-sm mb-2">Common diseases detected on your farm:</p>
                 
                 {diseases.map((disease, index) => (
                   <div key={index} className="bg-black bg-opacity-30 rounded-lg p-3">
                     <div className="flex justify-between items-center mb-1">
                       <span className="text-white">{disease.name}</span>
-                      <span className="text-sm text-gray-400">{disease.count} cases</span>
+                      <span className="text-sm text-on-surface-variant">{disease.count} cases</span>
                     </div>
                     <div className="w-full bg-gray-700 rounded-full h-2">
                       <div 
@@ -475,7 +475,7 @@ const PlantDiseaseDetection = () => {
       >
         <button 
           onClick={() => navigate('/')}
-          className="w-14 h-14 rounded-full bg-smart-yellow text-smart-green flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+          className="w-14 h-14 rounded-full bg-primary-container text-primary flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />

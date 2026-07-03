@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Startup script for AgriSync backend on Render
+Startup script for A backend on Render
 """
 import uvicorn
 import os
@@ -10,7 +10,7 @@ if __name__ == "__main__":
     try:
         port = int(os.environ.get("PORT", 10000))
         
-        print(f"🚀 Starting AgriSync API on 0.0.0.0:{port}")
+        print(f"🚀 Starting IQFarm API on 0.0.0.0:{port}")
         print("📁 Working directory:", os.getcwd())
         print("🐍 Python version:", sys.version)
         

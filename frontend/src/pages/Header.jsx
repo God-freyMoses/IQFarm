@@ -39,24 +39,24 @@ const Header = () => {
   ];
 
   return (
-    <header className={`w-full z-50 transition-all duration-500 ${scrolled ? 'bg-[#154212] py-2 shadow-lg' : 'bg-[#fbf9f1] py-4 border-b border-[#c2c9bb]'}`}>
+    <header className={`w-full z-50 transition-all duration-500 ${scrolled ? 'bg-primary py-2 shadow-lg' : 'bg-surface py-4 border-b border-outline-variant'}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 md:px-16">
         <div className="group relative overflow-hidden text-2xl font-bold md:mr-12">
           <div className="flex items-center">
-            <span className={`mr-2 text-xl ${scrolled ? 'text-[#ffb18a]' : 'text-[#154212]'}`}>🌾</span>
-            <span className={`inline-block ${scrolled ? 'text-[#ffffff]' : 'text-[#154212]'}`}>IQFarm</span>
+            <span className={`mr-2 text-xl ${scrolled ? 'text-primary-container' : 'text-primary'}`}>🌾</span>
+            <span className={`inline-block ${scrolled ? 'text-on-primary' : 'text-primary'}`}>IQFarm</span>
           </div>
         </div>
 
         <button
-          className={`md:hidden rounded-full p-2 transition-all duration-300 ${scrolled ? 'bg-white/15' : 'bg-[#154212]/10'}`}
+          className={`md:hidden rounded-full p-2 transition-all duration-300 ${scrolled ? 'bg-white/15' : 'bg-primary/10'}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
           <div className="flex h-6 w-6 items-center justify-center relative">
-            <span className={`absolute h-0.5 w-5 transform transition-all duration-300 ${menuOpen ? 'rotate-45' : '-translate-y-1.5'} ${scrolled ? 'bg-white' : 'bg-[#154212]'}`}></span>
-            <span className={`absolute h-0.5 w-5 transition-all duration-300 ${menuOpen ? 'opacity-0' : 'opacity-100'} ${scrolled ? 'bg-white' : 'bg-[#154212]'}`}></span>
-            <span className={`absolute h-0.5 w-5 transform transition-all duration-300 ${menuOpen ? '-rotate-45' : 'translate-y-1.5'} ${scrolled ? 'bg-white' : 'bg-[#154212]'}`}></span>
+            <span className={`absolute h-0.5 w-5 transform transition-all duration-300 ${menuOpen ? 'rotate-45' : '-translate-y-1.5'} ${scrolled ? 'bg-white' : 'bg-primary'}`}></span>
+            <span className={`absolute h-0.5 w-5 transition-all duration-300 ${menuOpen ? 'opacity-0' : 'opacity-100'} ${scrolled ? 'bg-white' : 'bg-primary'}`}></span>
+            <span className={`absolute h-0.5 w-5 transform transition-all duration-300 ${menuOpen ? '-rotate-45' : 'translate-y-1.5'} ${scrolled ? 'bg-white' : 'bg-primary'}`}></span>
           </div>
         </button>
 
@@ -64,10 +64,10 @@ const Header = () => {
           <ul className="flex items-center space-x-8">
             {menuItems.map((item, index) => (
               <li key={index} className="relative" onMouseEnter={() => setActiveItem(item.name)} onMouseLeave={() => setActiveItem(null)}>
-                <a href={item.path} className={`group block py-2 text-sm transition-all duration-300 ${scrolled ? 'text-[#fdf7ef] hover:text-[#ffb18a]' : 'text-[#1b1c17] hover:text-[#154212]'}`}>
+                <a href={item.path} className={`group block py-2 text-sm transition-all duration-300 ${scrolled ? 'text-on-primary hover:text-primary-container' : 'text-on-surface hover:text-primary'}`}>
                   <span className={`relative inline-flex items-center ${activeItem === item.name ? 'font-semibold' : ''}`}>
                     {item.name}
-                    <span className={`ml-2 h-1.5 w-1.5 rounded-full transition-all duration-300 ${activeItem === item.name ? 'scale-100 opacity-100 bg-[#ffb18a]' : 'scale-0 opacity-0 bg-transparent group-hover:scale-100 group-hover:opacity-100'}`}></span>
+                    <span className={`ml-2 h-1.5 w-1.5 rounded-full transition-all duration-300 ${activeItem === item.name ? 'scale-100 opacity-100 bg-primary-container' : 'scale-0 opacity-0 bg-transparent group-hover:scale-100 group-hover:opacity-100'}`}></span>
                   </span>
                 </a>
               </li>
@@ -76,21 +76,21 @@ const Header = () => {
 
           {user ? (
             <div className="flex items-center gap-3">
-              <span className={`text-sm font-semibold ${scrolled ? 'text-white' : 'text-[#154212]'}`}>Hello, {user.full_name.split(' ')[0]}</span>
+              <span className={`text-sm font-semibold ${scrolled ? 'text-white' : 'text-primary'}`}>Hello, {user.full_name.split(' ')[0]}</span>
               <button
                 onClick={() => {
                   localStorage.removeItem('iqfarm_token');
                   localStorage.removeItem('iqfarm_user');
                   window.location.href = '/';
                 }}
-                className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-300 ${scrolled ? 'bg-[#ffb18a] text-[#642600] hover:bg-[#ffcfb0]' : 'bg-[#154212] text-white hover:bg-[#2d5a27]'}`}
+                className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-300 ${scrolled ? 'bg-primary-container text-on-primary-container hover:bg-opacity-90' : 'bg-primary text-white hover:bg-opacity-90'}`}
               >
                 Logout
               </button>
             </div>
           ) : (
             <Link to="/LoginPage">
-              <button className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-300 ${scrolled ? 'bg-[#ffb18a] text-[#642600] hover:bg-[#ffcfb0]' : 'bg-[#154212] text-white hover:bg-[#2d5a27]'}`}>
+              <button className={`rounded-full px-6 py-2 text-sm font-semibold transition-all duration-300 ${scrolled ? 'bg-primary-container text-on-primary-container hover:bg-opacity-90' : 'bg-primary text-white hover:bg-opacity-90'}`}>
                 Login
               </button>
             </Link>
@@ -102,15 +102,15 @@ const Header = () => {
         <ul className="flex flex-col px-6 pb-4">
           {menuItems.map((item, index) => (
             <li key={index} className={`rounded-lg px-4 transition-all duration-300 ${menuOpen ? 'translate-x-0 opacity-100' : '-translate-x-6 opacity-0'}`} style={{ transitionDelay: menuOpen ? `${index * 50}ms` : '0ms' }}>
-              <a href={item.path} className="flex items-center py-3 text-sm text-[#1b1c17]">
-                <span className="mr-3 text-[#154212]">{item.icon}</span>
+              <a href={item.path} className="flex items-center py-3 text-sm text-on-surface">
+                <span className="mr-3 text-primary">{item.icon}</span>
                 <span>{item.name}</span>
               </a>
             </li>
           ))}
           <li className="mt-2 px-4 pb-2">
             <Link to="/LoginPage">
-              <button className="w-full rounded-lg bg-[#154212] py-3 text-sm font-semibold text-white">Login</button>
+              <button className="w-full rounded-lg bg-primary py-3 text-sm font-semibold text-white">Login</button>
             </Link>
           </li>
         </ul>

@@ -46,11 +46,11 @@ const HeroSection = () => {
         ))}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-[#071906] via-[#0e2210]/80 to-transparent"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-transparent"></div>
 
       <div className="relative z-10 flex h-screen items-center container mx-auto">
         <div className={`max-w-2xl p-6 text-white md:p-10 ${isLoaded ? 'translate-x-0 opacity-100' : '-translate-x-20 opacity-0'} transition-all duration-1000`}>
-          <p className={`mb-3 text-base font-semibold uppercase tracking-[0.28em] text-[#ffb18a] transition-all duration-700 delay-100 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+          <p className={`mb-3 text-base font-semibold uppercase tracking-[0.28em] text-primary-container transition-all duration-700 delay-100 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
             Precision agriculture, now intelligent
           </p>
 
@@ -58,15 +58,15 @@ const HeroSection = () => {
             IQFarm turns field data into confident decisions.
           </h1>
 
-          <p className={`mb-8 max-w-xl text-sm leading-relaxed text-[#f7efe6] md:text-base transition-all duration-700 delay-300 ${isLoaded ? 'translate-y-0 opacity-90' : 'translate-y-4 opacity-0'}`}>
+          <p className={`mb-8 max-w-xl text-sm leading-relaxed text-surface-bright md:text-base transition-all duration-700 delay-300 ${isLoaded ? 'translate-y-0 opacity-90' : 'translate-y-4 opacity-0'}`}>
             Scan crops, forecast weather, and monitor soil health from one calm, field-ready command center.
           </p>
 
           <div className={`flex flex-wrap gap-4 transition-all duration-700 delay-400 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
-            <button className="group relative overflow-hidden rounded-lg border-none bg-[#ffb18a] px-6 py-3 font-bold text-[#642600] transition-all duration-300 hover:scale-105 hover:shadow-lg md:px-8">
+            <button className="group relative overflow-hidden rounded-lg border-none bg-primary-container px-6 py-3 font-bold text-primary transition-all duration-300 hover:scale-105 hover:shadow-lg md:px-8">
               <span className="relative z-10">Start Crop Scan</span>
             </button>
-            <button className="rounded-lg border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#154212] md:px-8">
+            <button className="rounded-lg border-2 border-white px-6 py-3 font-bold text-white transition-all duration-300 hover:bg-white hover:text-primary md:px-8">
               Explore Dashboard
             </button>
           </div>
@@ -74,16 +74,16 @@ const HeroSection = () => {
           <div className={`mt-8 grid gap-3 sm:grid-cols-3 transition-all duration-700 delay-500 ${isLoaded ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
             {highlights.map((item) => (
               <div key={item.label} className="rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
-                <div className="text-xs uppercase tracking-[0.2em] text-[#f7efe6]/80">{item.label}</div>
+                <div className="text-xs uppercase tracking-[0.2em] text-surface-bright/80">{item.label}</div>
                 <div className="mt-1 text-xl font-semibold text-white">{item.value}</div>
-                <div className="text-sm text-[#ffb18a]">{item.detail}</div>
+                <div className="text-sm text-primary-container">{item.detail}</div>
               </div>
             ))}
           </div>
         </div>
 
         <div className={`absolute right-10 top-28 rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm md:right-40 ${isLoaded ? 'translate-y-0 opacity-100 rotate-0' : 'translate-y-10 opacity-0 rotate-12'} transition-all duration-1000 delay-700`}>
-          <div className="text-4xl font-black text-[#ffb18a] md:text-5xl">24/7</div>
+          <div className="text-4xl font-black text-primary-container md:text-5xl">24/7</div>
           <div className="text-sm text-white md:text-base">Crop intelligence</div>
         </div>
       </div>

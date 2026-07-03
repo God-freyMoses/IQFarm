@@ -7,7 +7,7 @@ Welcome to **IQFarm**, a smart agriculture platform that leverages **AI/ML** and
 
 ## 🌾 Project Overview
 
-**AgriSync** is a full-stack system built for smart farming and crop traceability. It brings together:
+**IQFarm** is a full-stack system built for smart farming and crop traceability. It brings together:
 
 - 🌿 AI-based **Plant Disease Detection** via images
 - 📈 **Crop Price Prediction** based on historical data

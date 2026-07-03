@@ -1,1 +1,1 @@
-# AgriSync Backend Package
+# IQFarm Backend Package

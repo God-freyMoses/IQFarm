@@ -1,6 +1,6 @@
 // API Configuration
 const API_CONFIG = {
-  PRODUCTION_URL: "https://agrisync-f1ut.onrender.com",
+  PRODUCTION_URL: "https://IQFarm-f1ut.onrender.com",
   DEVELOPMENT_URL: "http://localhost:8000",
   getApiUrl: () => {
     if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {

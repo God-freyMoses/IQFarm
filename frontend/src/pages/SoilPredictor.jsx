@@ -106,7 +106,7 @@ function SoilPredictor() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-green-100 py-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-surface py-12 px-4 sm:px-6">
       {/* Service Status Banner */}
       <div className="max-w-3xl mx-auto mb-6">
         <div className="bg-yellow-100 border border-yellow-300 rounded-lg p-4 shadow-sm">
@@ -128,11 +128,11 @@ function SoilPredictor() {
       </div>
 
       <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:shadow-2xl">
-        <div className="bg-smart-green text-white py-6 px-8 rounded-t-2xl">
+        <div className="bg-primary text-white py-6 px-8 rounded-t-2xl">
           <h2 className="text-3xl font-bold flex items-center">
             <span className="animate-bounce mr-2">🌱</span> 
             Soil Type Predictor
-            <span className="ml-2 text-smart-yellow">AI</span>
+            <span className="ml-2 text-primary-container">AI</span>
           </h2>
           <p className="mt-2 text-green-100 opacity-90">Upload a soil image for instant analysis and recommendations</p>
         </div>
@@ -140,7 +140,7 @@ function SoilPredictor() {
         <div className="p-8">
           {/* Upload section */}
           <div 
-            className="border-2 border-dashed border-green-300 rounded-xl p-6 text-center transition-all duration-300 hover:border-smart-yellow"
+            className="border-2 border-dashed border-green-300 rounded-xl p-6 text-center transition-all duration-300 hover:border-primary-container"
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
@@ -157,7 +157,7 @@ function SoilPredictor() {
                 />
                 <button 
                   onClick={() => document.getElementById('fileInput').click()}
-                  className="bg-smart-green text-white px-6 py-3 rounded-lg transform transition hover:scale-105 hover:bg-green-800"
+                  className="bg-primary text-white px-6 py-3 rounded-lg transform transition hover:scale-105 hover:bg-green-800"
                 >
                   Select Image
                 </button>
@@ -181,11 +181,11 @@ function SoilPredictor() {
                 <button 
                   onClick={handleSubmit}
                   disabled={isLoading}
-                  className={`w-full bg-smart-yellow text-smart-green font-bold px-6 py-3 rounded-lg transform transition hover:scale-105 ${isLoading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-yellow-400'}`}
+                  className={`w-full bg-primary-container text-primary font-bold px-6 py-3 rounded-lg transform transition hover:scale-105 ${isLoading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-yellow-400'}`}
                 >
                   {isLoading ? (
                     <span className="flex items-center justify-center">
-                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-smart-green" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
@@ -203,11 +203,11 @@ function SoilPredictor() {
           {result && (
             <div className={`mt-8 border ${result.error ? 'border-red-200 bg-red-50' : 'border-green-200 bg-green-50'} rounded-xl p-6 transition-all duration-500 ${animateResult ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-10'}`}>
               <div className="flex items-center justify-between">
-                <h3 className={`text-2xl font-bold ${result.error ? 'text-red-600' : 'text-smart-green'}`}>
+                <h3 className={`text-2xl font-bold ${result.error ? 'text-red-600' : 'text-primary'}`}>
                   {result.error ? 'Analysis Error' : 'Analysis Results'}
                 </h3>
                 {!result.error && (
-                  <div className="bg-smart-yellow text-smart-green px-3 py-1 rounded-full font-medium animate-pulse">
+                  <div className="bg-primary-container text-primary px-3 py-1 rounded-full font-medium animate-pulse">
                     {typeof result.confidence === 'number'
                       ? result.confidence.toFixed(0) + '% Confidence'
                       : result.confidence}
@@ -224,7 +224,7 @@ function SoilPredictor() {
                 <h3 className="text-xl font-bold flex items-center">
                   <span className="text-2xl mr-2">{result.error ? '⚠️' : '🧪'}</span> 
                   {result.error ? 'Status:' : 'Predicted:'} 
-                  <span className={`ml-2 ${result.error ? 'text-red-600' : 'text-smart-green'}`}>
+                  <span className={`ml-2 ${result.error ? 'text-red-600' : 'text-primary'}`}>
                     {result.prediction}
                   </span>
                 </h3>
@@ -295,7 +295,7 @@ function SoilPredictor() {
                             className="flex items-center text-gray-600 transition-all duration-300"
                             style={{ animationDelay: `${index * 100}ms` }}
                           >
-                            <span className="mr-2 text-smart-yellow">•</span> {tip}
+                            <span className="mr-2 text-primary-container">•</span> {tip}
                           </li>
                         ))}
                       </ul>

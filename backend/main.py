@@ -1,5 +1,5 @@
 """
-AgriSync Backend API
+IQFarm Backend API
 Main FastAPI application
 """
 from fastapi import FastAPI, File, UploadFile, Header
@@ -27,7 +27,7 @@ from db import (
     validate_session,
 )
 
-# Configure logging
+# Configure loggingSS
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ class_names = None
 plantdoc_predict_func = None
 price_predict_func = None
 
-app = FastAPI(title="AgriSync API", version="1.0.0")
+app = FastAPI(title="IQFarm API", version="1.0.0")
 
 
 class RegisterPayload(BaseModel):
@@ -251,7 +251,7 @@ app.mount("/graphs", StaticFiles(directory=GRAPH_DIR), name="graphs")
 # ✅ Root endpoint
 @app.get("/")
 def root():
-    return {"message": "AgriSync API is running", "status": "healthy", "version": "1.0.0"}
+    return {"message": "IQFarm API is running", "status": "healthy", "version": "1.0.0"}
 
 # ✅ Health check routes
 @app.get("/health")
@@ -263,7 +263,7 @@ def health_check_detailed():
     """Detailed health check with model status"""
     status = {
         "status": "healthy",
-        "message": "AgriSync API is running",
+        "message": "IQFarm API is running",
         "version": "1.0.0",
         "models": {
             "soil_model": soil_model is not None,
@@ -557,7 +557,7 @@ async def predict_soil(file: UploadFile = File(...)):
 # ✅ Print all registered routes on startup
 @app.on_event("startup")
 async def startup_event():
-    logger.info("\n📋 AgriSync API Starting...")
+    logger.info("\n📋 IQFarm API Starting...")
     logger.info("📋 Registered Routes:")
     for route in app.routes:
         if hasattr(route, 'path'):
@@ -598,7 +598,7 @@ async def startup_event():
         logger.warning(f"⚠️ Model pre-loading failed: {e}")
         logger.info("📝 Models will be loaded on first use")
     
-    logger.info("✅ AgriSync API is ready!")
+    logger.info("✅ IQFarm API is ready!")
 
 if __name__ == "__main__":
     import uvicorn

@@ -188,9 +188,9 @@ const MarketPrediction = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-smart-green bg-opacity-95 flex items-center justify-center">
+      <div className="min-h-screen bg-primary bg-opacity-95 flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-smart-yellow mb-4"></div>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary mb-4"></div>
           <p className="text-white text-lg">Loading market predictions...</p>
         </div>
       </div>
@@ -198,24 +198,24 @@ const MarketPrediction = () => {
   }
 
   return (
-    <div className="min-h-screen bg-smart-green bg-opacity-95 text-white">
-      <div className="sticky top-0 z-50 bg-gray-900 shadow-md">
+    <div className="min-h-screen bg-primary bg-opacity-95 text-white">
+      <div className="sticky top-0 z-50 bg-inverse-surface shadow-md">
         <div className="max-w-6xl mx-auto px-4 py-3">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center space-x-2">
-              <TrendingUp className="text-smart-yellow h-6 w-6" />
-              <h1 className="text-2xl font-bold text-smart-yellow">KrishiPrice Forecast</h1>
+              <TrendingUp className="text-primary-container h-6 w-6" />
+              <h1 className="text-2xl font-bold text-primary-container">KrishiPrice Forecast</h1>
             </div>
             
             <div className="flex flex-col md:flex-row md:items-center gap-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant h-4 w-4" />
                 <input
                   type="text"
                   placeholder="Search crops..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-4 py-2 bg-gray-800 rounded-lg text-white w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-smart-yellow"
+                  className="pl-10 pr-4 py-2 bg-surface rounded-lg text-white w-full md:w-64 focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
               </div>
               
@@ -226,8 +226,8 @@ const MarketPrediction = () => {
                     onClick={() => setSelectedCategory(category.id)}
                     className={`px-3 py-1.5 rounded-full text-sm whitespace-nowrap transition-all duration-300 ${
                       selectedCategory === category.id 
-                        ? 'bg-smart-yellow text-gray-900 font-medium' 
-                        : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
+                        ? 'bg-primary text-on-surface font-medium' 
+                        : 'bg-surface text-outline hover:bg-surface-container'
                     }`}
                   >
                     {category.name}
@@ -240,11 +240,11 @@ const MarketPrediction = () => {
       </div>
       
       {notification.show && (
-        <div className="bg-gray-800 border-l-4 border-smart-yellow animate-fadeIn">
+        <div className="bg-surface border-l-4 border-primary animate-fadeIn">
           <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <Zap className="text-smart-yellow h-5 w-5" />
-              <p className="text-gray-200">{notification.message}</p>
+              <Zap className="text-primary-container h-5 w-5" />
+              <p className="text-surface-bright">{notification.message}</p>
               {apiData && apiData.length > 0 && (
                 <span className="bg-green-500 text-white px-2 py-1 rounded text-xs">LIVE DATA</span>
               )}
@@ -254,7 +254,7 @@ const MarketPrediction = () => {
             </div>
             <button 
               onClick={() => setNotification({...notification, show: false})}
-              className="text-gray-400 hover:text-white"
+              className="text-on-surface-variant hover:text-white"
             >
               ×
             </button>
@@ -266,7 +266,7 @@ const MarketPrediction = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
           <div>
             <h2 className="text-xl font-semibold mb-1">Market Intelligence Dashboard</h2>
-            <p className="text-gray-300 text-sm flex items-center">
+            <p className="text-outline text-sm flex items-center">
               <Calendar className="h-4 w-4 mr-1" /> 
               Updated: {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
@@ -275,12 +275,12 @@ const MarketPrediction = () => {
           <div className="flex mt-4 md:mt-0 space-x-3">
             <button 
               onClick={() => setShowTips(!showTips)}
-              className="flex items-center px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-all duration-300"
+              className="flex items-center px-4 py-2 bg-surface hover:bg-surface-container rounded-lg transition-all duration-300"
             >
               <Info className="h-4 w-4 mr-2" />
               Farmer Tips
             </button>
-            <button className="flex items-center px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg transition-all duration-300">
+            <button className="flex items-center px-4 py-2 bg-surface hover:bg-surface-container rounded-lg transition-all duration-300">
               <Download className="h-4 w-4 mr-2" />
               Export Data
             </button>
@@ -288,36 +288,36 @@ const MarketPrediction = () => {
         </div>
         
         {showTips && (
-          <div className="bg-gray-800 rounded-xl p-4 mb-8 animate-fadeIn">
-            <h3 className="text-smart-yellow font-medium text-lg mb-3">How to Use This Forecast</h3>
+          <div className="bg-surface rounded-xl p-4 mb-8 animate-fadeIn">
+            <h3 className="text-primary-container font-medium text-lg mb-3">How to Use This Forecast</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-gray-900 p-3 rounded-lg">
+              <div className="bg-inverse-surface p-3 rounded-lg">
                 <h4 className="font-medium mb-2 flex items-center">
-                  <Filter className="h-4 w-4 mr-1 text-smart-yellow" /> Price Interpretation
+                  <Filter className="h-4 w-4 mr-1 text-primary-container" /> Price Interpretation
                 </h4>
-                <p className="text-sm text-gray-300">Rising prices indicate increasing demand or limited supply. Consider timing your harvest or sales accordingly to maximize profits.</p>
+                <p className="text-sm text-outline">Rising prices indicate increasing demand or limited supply. Consider timing your harvest or sales accordingly to maximize profits.</p>
               </div>
-              <div className="bg-gray-900 p-3 rounded-lg">
+              <div className="bg-inverse-surface p-3 rounded-lg">
                 <h4 className="font-medium mb-2 flex items-center">
-                  <Calendar className="h-4 w-4 mr-1 text-smart-yellow" /> Seasonal Planning
+                  <Calendar className="h-4 w-4 mr-1 text-primary-container" /> Seasonal Planning
                 </h4>
-                <p className="text-sm text-gray-300">Use the weekly forecast to plan your planting and harvesting schedule. Align your farm operations with projected market conditions.</p>
+                <p className="text-sm text-outline">Use the weekly forecast to plan your planting and harvesting schedule. Align your farm operations with projected market conditions.</p>
               </div>
-              <div className="bg-gray-900 p-3 rounded-lg">
+              <div className="bg-inverse-surface p-3 rounded-lg">
                 <h4 className="font-medium mb-2 flex items-center">
-                  <AlertTriangle className="h-4 w-4 mr-1 text-smart-yellow" /> Risk Management
+                  <AlertTriangle className="h-4 w-4 mr-1 text-primary-container" /> Risk Management
                 </h4>
-                <p className="text-sm text-gray-300">Diversify your crops based on price stability. Crops with stable prices offer reliable income, while those with rising prices offer growth potential.</p>
+                <p className="text-sm text-outline">Diversify your crops based on price stability. Crops with stable prices offer reliable income, while those with rising prices offer growth potential.</p>
               </div>
             </div>
           </div>
         )}
         
         {filteredData.length === 0 ? (
-          <div className="bg-gray-800 rounded-xl p-8 text-center animate-fadeIn">
+          <div className="bg-surface rounded-xl p-8 text-center animate-fadeIn">
             <Search className="h-12 w-12 mx-auto mb-4 text-gray-500" />
             <h3 className="text-xl font-medium mb-2">No crops found</h3>
-            <p className="text-gray-400">Try adjusting your search or filter criteria</p>
+            <p className="text-on-surface-variant">Try adjusting your search or filter criteria</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -331,10 +331,10 @@ const MarketPrediction = () => {
               return (
                 <div 
                   key={item.crop}
-                  className={`bg-gray-900 rounded-xl overflow-hidden shadow-lg border border-gray-800 transition-all duration-500 ease-in-out transform hover:shadow-xl ${isExpanded ? 'md:col-span-2 xl:col-span-3' : 'hover:scale-102'}`}
+                  className={`bg-inverse-surface rounded-xl overflow-hidden shadow-lg border border-gray-800 transition-all duration-500 ease-in-out transform hover:shadow-xl ${isExpanded ? 'md:col-span-2 xl:col-span-3' : 'hover:scale-102'}`}
                 >
                   <div 
-                    className="p-4 cursor-pointer flex justify-between items-center bg-gray-800"
+                    className="p-4 cursor-pointer flex justify-between items-center bg-surface"
                     onClick={() => toggleCard(item.crop)}
                   >
                     <div className="flex items-center space-x-3">
@@ -352,7 +352,7 @@ const MarketPrediction = () => {
                       </div>
                       <div>
                         <h3 className="text-xl font-semibold capitalize">{item.crop}</h3>
-                        <span className="text-xs text-gray-400 capitalize">{item.category}</span>
+                        <span className="text-xs text-on-surface-variant capitalize">{item.category}</span>
                       </div>
                     </div>
                     
@@ -367,8 +367,8 @@ const MarketPrediction = () => {
                          '±'}{percentChange}%
                       </span>
                       {isExpanded ? 
-                        <ChevronUp className="h-5 w-5 text-gray-400 animate-bounce" /> : 
-                        <ChevronDown className="h-5 w-5 text-gray-400" />
+                        <ChevronUp className="h-5 w-5 text-on-surface-variant animate-bounce" /> : 
+                        <ChevronDown className="h-5 w-5 text-on-surface-variant" />
                       }
                     </div>
                   </div>
@@ -385,8 +385,8 @@ const MarketPrediction = () => {
                       
                       <div className="mt-6">
                         <div className="flex justify-between items-center mb-3">
-                          <h4 className="text-smart-yellow text-lg font-medium">Price Forecast ({item.unit})</h4>
-                          <div className="bg-gray-800 rounded-full px-3 py-1 text-sm">
+                          <h4 className="text-primary-container text-lg font-medium">Price Forecast ({item.unit})</h4>
+                          <div className="bg-surface rounded-full px-3 py-1 text-sm">
                             {isPositiveChange ? 
                               <span className="text-green-400">Trending Up</span> : 
                               isNegativeChange ?
@@ -408,9 +408,9 @@ const MarketPrediction = () => {
                             return (
                               <div 
                                 key={idx}
-                                className={`p-3 rounded-lg ${isLast ? 'border-2 border-smart-yellow bg-gray-800' : 'bg-gray-800'} transition-all duration-300 hover:shadow-lg transform hover:scale-105 ${isLast ? 'animate-pulse' : ''}`}
+                                className={`p-3 rounded-lg ${isLast ? 'border-2 border-primary bg-surface' : 'bg-surface'} transition-all duration-300 hover:shadow-lg transform hover:scale-105 ${isLast ? 'animate-pulse' : ''}`}
                               >
-                                <p className="text-gray-400 text-sm">{formatDate(pred.date)}</p>
+                                <p className="text-on-surface-variant text-sm">{formatDate(pred.date)}</p>
                                 <div className="flex items-center mt-1">
                                   <span className="text-lg font-bold">₹{pred.price.toFixed(2)}</span>
                                   {idx > 0 && (
@@ -432,24 +432,24 @@ const MarketPrediction = () => {
                         </div>
                       </div>
                       
-                      <div className="mt-6 bg-gray-800 rounded-lg p-4 animate-fadeIn">
-                        <h4 className="text-smart-yellow font-medium mb-2 flex items-center">
+                      <div className="mt-6 bg-surface rounded-lg p-4 animate-fadeIn">
+                        <h4 className="text-primary-container font-medium mb-2 flex items-center">
                           <Info className="h-4 w-4 mr-2" /> 
                           Farmer Recommendation
                         </h4>
-                        <p className="text-gray-300 text-sm leading-relaxed">
+                        <p className="text-outline text-sm leading-relaxed">
                           {item.recommendation}
                         </p>
                       </div>
                       
                       {isExpanded && (
                         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 animate-fadeIn">
-                          <div className="bg-gray-800 rounded-lg p-4">
-                            <h4 className="text-smart-yellow font-medium mb-3">Market Insights</h4>
+                          <div className="bg-surface rounded-lg p-4">
+                            <h4 className="text-primary-container font-medium mb-3">Market Insights</h4>
                             
                             <div className="space-y-3">
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-400 text-sm">Price Trend</span>
+                                <span className="text-on-surface-variant text-sm">Price Trend</span>
                                 <span className={`text-sm font-medium ${
                                   isPositiveChange ? 'text-green-400' : 
                                   isNegativeChange ? 'text-red-400' : 
@@ -460,17 +460,17 @@ const MarketPrediction = () => {
                               </div>
                               
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-400 text-sm">Current Price</span>
+                                <span className="text-on-surface-variant text-sm">Current Price</span>
                                 <span className="text-sm font-medium">₹{item.predictions[0].price.toFixed(2)} {item.unit}</span>
                               </div>
                               
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-400 text-sm">Projected Price</span>
+                                <span className="text-on-surface-variant text-sm">Projected Price</span>
                                 <span className="text-sm font-medium">₹{item.predictions[item.predictions.length-1].price.toFixed(2)} {item.unit}</span>
                               </div>
                               
                               <div className="flex justify-between items-center">
-                                <span className="text-gray-400 text-sm">Expected Change</span>
+                                <span className="text-on-surface-variant text-sm">Expected Change</span>
                                 <span className={`text-sm font-medium ${
                                   isPositiveChange ? 'text-green-400' : 
                                   isNegativeChange ? 'text-red-400' : 
@@ -483,10 +483,10 @@ const MarketPrediction = () => {
                             </div>
                           </div>
                           
-                          <div className="bg-gray-800 rounded-lg p-4">
-                            <h4 className="text-smart-yellow font-medium mb-3">Action Plan</h4>
+                          <div className="bg-surface rounded-lg p-4">
+                            <h4 className="text-primary-container font-medium mb-3">Action Plan</h4>
                             
-                            <ul className="space-y-2 text-sm text-gray-300">
+                            <ul className="space-y-2 text-sm text-outline">
                               {isPositiveChange && (
                                 <>
                                   <li className="flex items-start">
@@ -541,7 +541,7 @@ const MarketPrediction = () => {
                           </div>
                           
                           <div className="md:col-span-2">
-                            <button className="w-full py-3 bg-smart-yellow text-gray-900 rounded-lg font-medium hover:bg-yellow-500 transition-colors duration-300 flex justify-center items-center">
+                            <button className="w-full py-3 bg-primary text-on-surface rounded-lg font-medium hover:bg-yellow-500 transition-colors duration-300 flex justify-center items-center">
                               <Download className="h-4 w-4 mr-2" />
                               Download Detailed Report for {item.crop.charAt(0).toUpperCase() + item.crop.slice(1)}
                             </button>
@@ -556,13 +556,13 @@ const MarketPrediction = () => {
           </div>
         )}
         
-        <div className="mt-12 bg-gray-800 rounded-xl p-6 animate-fadeIn">
-          <h2 className="text-xl font-semibold text-smart-yellow mb-4">Market Outlook Summary</h2>
+        <div className="mt-12 bg-surface rounded-xl p-6 animate-fadeIn">
+          <h2 className="text-xl font-semibold text-primary-container mb-4">Market Outlook Summary</h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gray-900 p-4 rounded-lg">
+            <div className="bg-inverse-surface p-4 rounded-lg">
               <h3 className="font-medium mb-2">Rising Crops</h3>
-              <p className="text-sm text-gray-300 mb-3">These crops show significant price increases in the coming weeks.</p>
+              <p className="text-sm text-outline mb-3">These crops show significant price increases in the coming weeks.</p>
               <ul className="space-y-2">
                 {filteredData
                   .filter(item => parseFloat(calculateChange(item.predictions)) > 5)
@@ -576,9 +576,9 @@ const MarketPrediction = () => {
               </ul>
             </div>
             
-            <div className="bg-gray-900 p-4 rounded-lg">
+            <div className="bg-inverse-surface p-4 rounded-lg">
               <h3 className="font-medium mb-2">Stable Crops</h3>
-              <p className="text-sm text-gray-300 mb-3">These crops show relatively stable prices with minimal fluctuation.</p>
+              <p className="text-sm text-outline mb-3">These crops show relatively stable prices with minimal fluctuation.</p>
               <ul className="space-y-2">
                 {filteredData
                   .filter(item => Math.abs(parseFloat(calculateChange(item.predictions))) <= 5)
@@ -592,9 +592,9 @@ const MarketPrediction = () => {
               </ul>
             </div>
             
-            <div className="bg-gray-900 p-4 rounded-lg">
+            <div className="bg-inverse-surface p-4 rounded-lg">
               <h3 className="font-medium mb-2">Declining Crops</h3>
-              <p className="text-sm text-gray-300 mb-3">These crops show price decreases in the coming weeks.</p>
+              <p className="text-sm text-outline mb-3">These crops show price decreases in the coming weeks.</p>
               <ul className="space-y-2">
                 {filteredData
                   .filter(item => parseFloat(calculateChange(item.predictions)) < 0)
@@ -609,13 +609,13 @@ const MarketPrediction = () => {
             </div>
           </div>
           
-          <div className="mt-6 text-sm text-gray-400">
+          <div className="mt-6 text-sm text-on-surface-variant">
             <p>Based on analysis of historical price data, current market conditions, weather forecasts, and supply-demand indicators.</p>
           </div>
         </div>
         
         <div className="mt-12 text-center">
-          <p className="text-gray-400 text-sm">
+          <p className="text-on-surface-variant text-sm">
             KrishiPrice Forecast provides AI-powered price predictions to help farmers make informed decisions.
             <br />Updated daily. Last update: March 9, 2025.
           </p>

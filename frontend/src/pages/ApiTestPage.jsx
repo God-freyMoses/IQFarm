@@ -33,7 +33,7 @@ const ApiTestPage = () => {
       case 'success': return 'text-green-400';
       case 'failed': return 'text-red-400';
       case 'testing': return 'text-yellow-400';
-      default: return 'text-gray-400';
+      default: return 'text-on-surface-variant';
     }
   };
 
@@ -49,17 +49,17 @@ const ApiTestPage = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 p-6">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-gray-800 rounded-lg p-6 mb-6">
+        <div className="bg-surface-dim rounded-lg p-6 mb-6">
           <h1 className="text-3xl font-bold text-white mb-4">🧪 API Connection Test</h1>
           
           <div className="mb-6">
             <h2 className="text-xl text-white mb-2">Configuration</h2>
             <div className="bg-gray-700 rounded p-4">
-              <p className="text-gray-300">
+              <p className="text-outline">
                 <strong>API URL:</strong> 
                 <span className="ml-2 text-blue-400">{API_URL}</span>
               </p>
-              <p className="text-gray-300 mt-2">
+              <p className="text-outline mt-2">
                 <strong>Quick Health Check:</strong> 
                 {healthStatus ? (
                   <span className={`ml-2 ${healthStatus.success ? 'text-green-400' : 'text-red-400'}`}>
@@ -82,7 +82,7 @@ const ApiTestPage = () => {
         </div>
 
         {testResults && (
-          <div className="bg-gray-800 rounded-lg p-6">
+          <div className="bg-surface-dim rounded-lg p-6">
             <h2 className="text-xl font-bold text-white mb-4">Test Results</h2>
             
             <div className="space-y-4">
@@ -94,7 +94,7 @@ const ApiTestPage = () => {
                   Status: {testResults.health.status}
                 </p>
                 {testResults.health.response && (
-                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-gray-300">
+                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-outline">
                     {JSON.stringify(testResults.health.response, null, 2)}
                   </pre>
                 )}
@@ -111,7 +111,7 @@ const ApiTestPage = () => {
                   Status: {testResults.healthz.status}
                 </p>
                 {testResults.healthz.response && (
-                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-gray-300">
+                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-outline">
                     {JSON.stringify(testResults.healthz.response, null, 2)}
                   </pre>
                 )}
@@ -128,7 +128,7 @@ const ApiTestPage = () => {
                   Status: {testResults.marketPredictions.status}
                 </p>
                 {testResults.marketPredictions.response && (
-                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-gray-300 max-h-40 overflow-y-auto">
+                  <pre className="text-xs bg-gray-600 p-2 rounded mt-2 text-outline max-h-40 overflow-y-auto">
                     {JSON.stringify(testResults.marketPredictions.response, null, 2)}
                   </pre>
                 )}
@@ -145,7 +145,7 @@ const ApiTestPage = () => {
                   Status: {testResults.predict.status}
                 </p>
                 {testResults.predict.response && (
-                  <p className="text-gray-300 text-sm mt-2">{testResults.predict.response}</p>
+                  <p className="text-outline text-sm mt-2">{testResults.predict.response}</p>
                 )}
                 {testResults.predict.error && (
                   <p className="text-red-400 text-sm mt-2">Error: {testResults.predict.error}</p>
@@ -160,7 +160,7 @@ const ApiTestPage = () => {
                   Status: {testResults.predictSoil.status}
                 </p>
                 {testResults.predictSoil.response && (
-                  <p className="text-gray-300 text-sm mt-2">{testResults.predictSoil.response}</p>
+                  <p className="text-outline text-sm mt-2">{testResults.predictSoil.response}</p>
                 )}
                 {testResults.predictSoil.error && (
                   <p className="text-red-400 text-sm mt-2">Error: {testResults.predictSoil.error}</p>
