@@ -409,6 +409,9 @@ def get_predictions_for_graph():
 
 # ✅ Soil Type Prediction
 IMG_SIZE = (180, 180)
+SOIL_CONFIDENCE_THRESHOLD = 70.0
+SOIL_NEAR_MISS_MARGIN = 15.0
+SOIL_MIN_STD = 0.15
 
 soil_info = {
     "Alluvial soil": {
@@ -437,28 +440,81 @@ soil_info = {
 async def predict_soil(file: UploadFile = File(...)):
     try:
         model, class_names = load_soil_model()
-        
+
         if model is None or class_names is None:
-            raise RuntimeError("Soil model not loaded")
-        
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "prediction": "Unavailable",
+                    "confidence": 0.0,
+                    "notes": "Soil model is not loaded. Try again later.",
+                    "crops": [],
+                    "care": [],
+                    "status": "service_unavailable",
+                },
+            )
+
         file.file.seek(0)
-        
+
         temp_dir = "temp_uploads"
         os.makedirs(temp_dir, exist_ok=True)
         file_path = os.path.join(temp_dir, f"soil_{uuid.uuid4().hex}_{file.filename}")
         with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
-        
+
         try:
             image = Image.open(file_path).convert("RGB")
             image = image.resize(IMG_SIZE)
             image_array = np.expand_dims(np.array(image) / 255.0, axis=0)
-            logger.info(f"Processed image shape: {image_array.shape}")
+
+            pixel_std = float(np.std(image_array))
+            if pixel_std < SOIL_MIN_STD:
+                return {
+                    "prediction": "Not soil",
+                    "confidence": 0.0,
+                    "notes": "This image does not contain a recognizable soil sample. Please upload a clear close-up of soil with texture.",
+                    "crops": [],
+                    "care": ["Please upload a clear soil image for analysis"],
+                    "status": "not_soil",
+                    "warning": f"Image color variance too low ({pixel_std:.3f}); likely a solid color or non-soil input",
+                    "rejection_reason": "low_texture",
+                }
+
+            per_channel_std = np.std(image_array, axis=(0, 1))
+            if float(np.max(per_channel_std)) < 0.01:
+                return {
+                    "prediction": "Not soil",
+                    "confidence": 0.0,
+                    "notes": "This image appears to be a solid color, not a soil sample. Please upload a clear close-up of soil.",
+                    "crops": [],
+                    "care": ["Please upload a clear soil image for analysis"],
+                    "status": "not_soil",
+                    "warning": "Image is a solid color patch; soil must contain texture",
+                    "rejection_reason": "solid_color",
+                }
 
             prediction = model.predict(image_array, verbose=0)[0]
             predicted_index = int(np.argmax(prediction))
             predicted_class = class_names[predicted_index]
             confidence = float(prediction[predicted_index]) * 100
+
+            sorted_preds = np.sort(prediction)
+            margin = float(sorted_preds[-1] - sorted_preds[-2]) * 100
+
+            if confidence < SOIL_CONFIDENCE_THRESHOLD or margin < SOIL_NEAR_MISS_MARGIN:
+                return {
+                    "prediction": "Not soil",
+                    "confidence": confidence,
+                    "notes": "This image does not appear to contain a soil sample. Please upload a clear close-up of the soil.",
+                    "crops": [],
+                    "care": ["Please upload a clear soil image for analysis"],
+                    "status": "not_soil",
+                    "warning": "Model confidence too low or class margins too close; input rejected as non-soil",
+                    "top3": [
+                        {"class": class_names[i], "confidence": float(prediction[i]) * 100}
+                        for i in np.argsort(prediction)[-3:][::-1]
+                    ],
+                }
 
             info = soil_info.get(predicted_class, {
                 "notes": "No additional info available for this soil type.",
@@ -472,83 +528,30 @@ async def predict_soil(file: UploadFile = File(...)):
                 "notes": info["notes"],
                 "crops": info["crops"],
                 "care": info["care"],
-                "status": "success"
+                "status": "success",
+                "top3": [
+                    {"class": class_names[i], "confidence": float(prediction[i]) * 100}
+                    for i in np.argsort(prediction)[-3:][::-1]
+                ],
             }
         finally:
             if os.path.exists(file_path):
                 os.remove(file_path)
-            
-    except Exception as model_error:
-        logger.error(f"Model loading or prediction failed: {str(model_error)}")
-        
-        import random
-        
-        try:
-            file.file.seek(0)
-            image = Image.open(file.file).convert("RGB")
-            
-            pixels = list(image.getdata())
-            avg_color = [sum(channel) / len(pixels) for channel in zip(*pixels)]
-            
-            if avg_color[0] > 120 and avg_color[1] > 100 and avg_color[2] < 90:
-                soil_type = "Red soil"
-            elif avg_color[0] < 80 and avg_color[1] < 80 and avg_color[2] < 80:
-                soil_type = "Black Soil"
-            elif avg_color[0] > 100 and avg_color[1] > 100 and avg_color[2] > 100:
-                soil_type = "Alluvial soil"
-            else:
-                soil_type = "Clay soil"
-            
-            confidence = random.uniform(60, 80)
-            
-            info = soil_info.get(soil_type, {
-                "notes": "Basic analysis based on visual characteristics. For accurate results, consider soil testing.",
-                "crops": ["Rice", "Wheat", "Vegetables"],
-                "care": ["Test soil pH regularly", "Add organic matter when needed", "Ensure good drainage"],
-            })
-            
-            return {
-                "prediction": soil_type,
-                "confidence": confidence,
-                "notes": f"Basic Visual Analysis: {info['notes']}",
-                "crops": info["crops"],
-                "care": info["care"],
-                "status": "fallback_analysis",
-                "warning": "AI model unavailable - using basic visual analysis"
-            }
-            
-        except Exception as fallback_error:
-            logger.error(f"Even fallback analysis failed: {str(fallback_error)}")
-            
-            return {
-                "prediction": "Mixed Soil",
-                "confidence": 50.0,
-                "notes": "Unable to perform detailed analysis at this time. Please try again later or consider professional soil testing.",
-                "crops": ["Rice", "Wheat", "Vegetables", "Legumes"],
-                "care": [
-                    "Test soil pH regularly (ideal range: 6.0-7.0)",
-                    "Add organic matter like compost",
-                    "Ensure proper drainage",
-                    "Consider professional soil testing"
-                ],
-                "status": "service_unavailable",
-                "warning": "Service temporarily unavailable"
-            }
-
     except Exception as e:
-        error_msg = str(e)
-        logger.error(f"Soil prediction error: {error_msg}")
+        logger.error(f"Soil prediction error: {str(e)}")
         logger.error(traceback.format_exc())
-        return {
-            "prediction": "Analysis Error",
-            "confidence": 0.0,
-            "notes": "Unable to process the image. Please try again with a clearer image.",
-            "crops": [],
-            "care": ["Ensure soil has good drainage", "Test soil pH regularly", "Add organic matter when needed"],
-            "status": "error",
-            "warning": "Image processing failed",
-            "debug_error": error_msg
-        }
+        return JSONResponse(
+            status_code=500,
+            content={
+                "prediction": "Error",
+                "confidence": 0.0,
+                "notes": "Soil analysis failed. Try again with a clear soil image.",
+                "crops": [],
+                "care": [],
+                "status": "error",
+                "warning": str(e),
+            },
+        )
 
 # ✅ Print all registered routes on startup
 @app.on_event("startup")
