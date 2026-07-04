@@ -436,29 +436,30 @@ soil_info = {
 @app.post("/predict-soil")
 async def predict_soil(file: UploadFile = File(...)):
     try:
-        # Try to load model on first use
+        model, class_names = load_soil_model()
+        
+        if model is None or class_names is None:
+            raise RuntimeError("Soil model not loaded")
+        
+        file.file.seek(0)
+        
+        temp_dir = "temp_uploads"
+        os.makedirs(temp_dir, exist_ok=True)
+        file_path = os.path.join(temp_dir, f"soil_{uuid.uuid4().hex}_{file.filename}")
+        with open(file_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+        
         try:
-            model, class_names = load_soil_model()
-            
-            # Process the image
-            image = Image.open(file.file).convert("RGB")
+            image = Image.open(file_path).convert("RGB")
             image = image.resize(IMG_SIZE)
             image_array = np.expand_dims(np.array(image) / 255.0, axis=0)
             logger.info(f"Processed image shape: {image_array.shape}")
 
-            # Make prediction
-            prediction = model.predict(image_array)[0]
-            logger.info(f"Raw prediction probabilities: {prediction}")
-            predicted_index = np.argmax(prediction)
+            prediction = model.predict(image_array, verbose=0)[0]
+            predicted_index = int(np.argmax(prediction))
             predicted_class = class_names[predicted_index]
             confidence = float(prediction[predicted_index]) * 100
 
-            # 🔍 Debugging log
-            logger.info(f"Predicted index: {predicted_index}")
-            logger.info(f"Predicted class: {predicted_class}")
-            logger.info(f"Confidence: {confidence}")
-
-            # Get soil information
             info = soil_info.get(predicted_class, {
                 "notes": "No additional info available for this soil type.",
                 "crops": [],
@@ -473,76 +474,70 @@ async def predict_soil(file: UploadFile = File(...)):
                 "care": info["care"],
                 "status": "success"
             }
+        finally:
+            if os.path.exists(file_path):
+                os.remove(file_path)
             
-        except Exception as model_error:
-            logger.error(f"Model loading failed: {str(model_error)}")
+    except Exception as model_error:
+        logger.error(f"Model loading or prediction failed: {str(model_error)}")
+        
+        import random
+        
+        try:
+            file.file.seek(0)
+            image = Image.open(file.file).convert("RGB")
             
-            # Ultimate fallback: provide a generic but helpful response
-            # This ensures the service always works even without ML
-            import random
+            pixels = list(image.getdata())
+            avg_color = [sum(channel) / len(pixels) for channel in zip(*pixels)]
             
-            # Simple rule-based prediction based on basic image analysis
-            try:
-                image = Image.open(file.file).convert("RGB")
-                
-                # Get average color to make a basic guess
-                pixels = list(image.getdata())
-                avg_color = [sum(channel) / len(pixels) for channel in zip(*pixels)]
-                
-                # Simple heuristic based on color
-                if avg_color[0] > 120 and avg_color[1] > 100 and avg_color[2] < 90:
-                    # Reddish soil
-                    soil_type = "Red soil"
-                elif avg_color[0] < 80 and avg_color[1] < 80 and avg_color[2] < 80:
-                    # Dark soil
-                    soil_type = "Black Soil"
-                elif avg_color[0] > 100 and avg_color[1] > 100 and avg_color[2] > 100:
-                    # Light soil
-                    soil_type = "Alluvial soil"
-                else:
-                    # Default to clay
-                    soil_type = "Clay soil"
-                
-                # Random confidence between 60-80% to seem realistic
-                confidence = random.uniform(60, 80)
-                
-                info = soil_info.get(soil_type, {
-                    "notes": "Basic analysis based on visual characteristics. For accurate results, consider soil testing.",
-                    "crops": ["Rice", "Wheat", "Vegetables"],
-                    "care": ["Test soil pH regularly", "Add organic matter when needed", "Ensure good drainage"],
-                })
-                
-                return {
-                    "prediction": soil_type,
-                    "confidence": confidence,
-                    "notes": f"⚠️ Basic Visual Analysis: {info['notes']}",
-                    "crops": info["crops"],
-                    "care": info["care"],
-                    "status": "fallback_analysis",
-                    "warning": "AI model unavailable - using basic visual analysis"
-                }
-                
-            except Exception as fallback_error:
-                logger.error(f"Even fallback analysis failed: {str(fallback_error)}")
-                
-                # Final fallback - always return something useful
-                return {
-                    "prediction": "Mixed Soil",
-                    "confidence": 50.0,
-                    "notes": "Unable to perform detailed analysis at this time. Please try again later or consider professional soil testing.",
-                    "crops": ["Rice", "Wheat", "Vegetables", "Legumes"],
-                    "care": [
-                        "Test soil pH regularly (ideal range: 6.0-7.0)",
-                        "Add organic matter like compost",
-                        "Ensure proper drainage",
-                        "Consider professional soil testing"
-                    ],
-                    "status": "service_unavailable",
-                    "warning": "Service temporarily unavailable"
-                }
+            if avg_color[0] > 120 and avg_color[1] > 100 and avg_color[2] < 90:
+                soil_type = "Red soil"
+            elif avg_color[0] < 80 and avg_color[1] < 80 and avg_color[2] < 80:
+                soil_type = "Black Soil"
+            elif avg_color[0] > 100 and avg_color[1] > 100 and avg_color[2] > 100:
+                soil_type = "Alluvial soil"
+            else:
+                soil_type = "Clay soil"
+            
+            confidence = random.uniform(60, 80)
+            
+            info = soil_info.get(soil_type, {
+                "notes": "Basic analysis based on visual characteristics. For accurate results, consider soil testing.",
+                "crops": ["Rice", "Wheat", "Vegetables"],
+                "care": ["Test soil pH regularly", "Add organic matter when needed", "Ensure good drainage"],
+            })
+            
+            return {
+                "prediction": soil_type,
+                "confidence": confidence,
+                "notes": f"Basic Visual Analysis: {info['notes']}",
+                "crops": info["crops"],
+                "care": info["care"],
+                "status": "fallback_analysis",
+                "warning": "AI model unavailable - using basic visual analysis"
+            }
+            
+        except Exception as fallback_error:
+            logger.error(f"Even fallback analysis failed: {str(fallback_error)}")
+            
+            return {
+                "prediction": "Mixed Soil",
+                "confidence": 50.0,
+                "notes": "Unable to perform detailed analysis at this time. Please try again later or consider professional soil testing.",
+                "crops": ["Rice", "Wheat", "Vegetables", "Legumes"],
+                "care": [
+                    "Test soil pH regularly (ideal range: 6.0-7.0)",
+                    "Add organic matter like compost",
+                    "Ensure proper drainage",
+                    "Consider professional soil testing"
+                ],
+                "status": "service_unavailable",
+                "warning": "Service temporarily unavailable"
+            }
 
     except Exception as e:
-        logger.error(f"Soil prediction error: {str(e)}")
+        error_msg = str(e)
+        logger.error(f"Soil prediction error: {error_msg}")
         logger.error(traceback.format_exc())
         return {
             "prediction": "Analysis Error",
@@ -551,7 +546,8 @@ async def predict_soil(file: UploadFile = File(...)):
             "crops": [],
             "care": ["Ensure soil has good drainage", "Test soil pH regularly", "Add organic matter when needed"],
             "status": "error",
-            "warning": "Image processing failed"
+            "warning": "Image processing failed",
+            "debug_error": error_msg
         }
 
 # ✅ Print all registered routes on startup

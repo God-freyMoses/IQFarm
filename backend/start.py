@@ -10,9 +10,9 @@ if __name__ == "__main__":
     try:
         port = int(os.environ.get("PORT", 10000))
         
-        print(f"🚀 Starting IQFarm API on 0.0.0.0:{port}")
-        print("📁 Working directory:", os.getcwd())
-        print("🐍 Python version:", sys.version)
+        print(f"Starting IQFarm API on 0.0.0.0:{port}")
+        print("Working directory:", os.getcwd())
+        print("Python version:", sys.version)
         
         uvicorn.run(
             "main:app",  # Changed from scripts.main:app to main:app
@@ -23,7 +23,7 @@ if __name__ == "__main__":
         )
         
     except Exception as e:
-        print(f"❌ Failed to start server: {e}")
+        print(f"Failed to start server: {e}")
         import traceback
         traceback.print_exc()
         sys.exit(1)

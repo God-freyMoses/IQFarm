@@ -55,49 +55,49 @@ SOIL_INFO = {
 def load_and_prepare_image(image_path):
     try:
         img = Image.open(image_path).convert("RGB")
-        print(f"🖼️ Original image size: {img.size}")
+        print(f"Original image size: {img.size}")
         img = img.resize(IMG_SIZE)
-        print(f"📏 Resized to: {IMG_SIZE}")
+        print(f"Resized to: {IMG_SIZE}")
         img_array = np.array(img) / 255.0
-        print(f"📊 Image array shape after normalization: {img_array.shape}")
+        print(f"Image array shape after normalization: {img_array.shape}")
         return np.expand_dims(img_array, axis=0)
     except Exception as e:
-        print(f"❌ Failed to process image: {e}")
+        print(f"Failed to process image: {e}")
         return None
 
 
 def predict_soil_type(image_path):
-    print(f"🔍 Predicting soil type for: {image_path}")
+    print(f"Predicting soil type for: {image_path}")
 
     img_tensor = load_and_prepare_image(image_path)
     if img_tensor is None:
-        print("❌ Image preprocessing failed.")
+        print("Image preprocessing failed.")
         return None
 
-    print("📦 Loading model...")
+    print("Loading model...")
     if not os.path.exists(MODEL_PATH):
-        print(f"❌ Model not found at {MODEL_PATH}")
+        print(f"Model not found at {MODEL_PATH}")
         return None
 
     try:
         model = tf.keras.models.load_model(MODEL_PATH)
-        print("✅ Model loaded successfully.")
+        print("Model loaded successfully.")
     except Exception as e:
-        print(f"❌ Error loading model: {e}")
+        print(f"Error loading model: {e}")
         return None
 
     try:
-        print(f"🧪 Model input shape: {model.input_shape}")
-        print(f"🧪 Model output shape: {model.output_shape}")
-        print(f"🧪 Image tensor shape: {img_tensor.shape}")
+        print(f"Model input shape: {model.input_shape}")
+        print(f"Model output shape: {model.output_shape}")
+        print(f"Image tensor shape: {img_tensor.shape}")
 
         prediction = model.predict(img_tensor)[0]
         predicted_index = int(np.argmax(prediction))
         confidence = float(prediction[predicted_index]) * 100
         predicted_class = CLASS_NAMES[predicted_index]
 
-        print(f"✅ Prediction: {predicted_class} ({confidence:.2f}%)")
-        print(f"📊 Raw prediction values: {prediction}")
+        print(f"Prediction: {predicted_class} ({confidence:.2f}%)")
+        print(f"Raw prediction values: {prediction}")
     except Exception as e:
-        print(f"❌ Prediction failed: {e}")
+        print(f"Prediction failed: {e}")
         return None
